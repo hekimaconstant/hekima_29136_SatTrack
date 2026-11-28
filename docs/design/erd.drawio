@@ -1,0 +1,228 @@
+<mxfile host="app.diagrams.net" agent="Gemini">
+  <diagram name="Satellite Tracking Physical ERD" id="sat-erd-01">
+    <mxGraphModel dx="3882" dy="846" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1654" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="t_operators" parent="1" style="swimlane;fontStyle=1;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="OPERATORS" vertex="1">
+          <mxGeometry height="148" width="270" x="60" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="op_1" parent="t_operators" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;fontStyle=1;" value="PK | operator_id (NUMBER)" vertex="1">
+          <mxGeometry height="24" width="270" y="28" as="geometry" />
+        </mxCell>
+        <mxCell id="op_2" parent="t_operators" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;" value="UQ, NN | operator_name (VARCHAR2)" vertex="1">
+          <mxGeometry height="24" width="270" y="52" as="geometry" />
+        </mxCell>
+        <mxCell id="op_3" parent="t_operators" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;" value="NN | country_code (VARCHAR2)" vertex="1">
+          <mxGeometry height="24" width="270" y="76" as="geometry" />
+        </mxCell>
+        <mxCell id="op_4" parent="t_operators" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;" value="UQ, NN | contact_email (VARCHAR2)" vertex="1">
+          <mxGeometry height="24" width="270" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="op_5" parent="t_operators" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;" value="CK, NN | status (VARCHAR2)" vertex="1">
+          <mxGeometry height="24" width="270" y="124" as="geometry" />
+        </mxCell>
+        <mxCell id="t_orbit_types" parent="1" style="swimlane;fontStyle=1;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="ORBIT_TYPES" vertex="1">
+          <mxGeometry height="148" width="270" x="60" y="300" as="geometry" />
+        </mxCell>
+        <mxCell id="ot_1" parent="t_orbit_types" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;fontStyle=1;" value="PK | orbit_type_id (NUMBER)" vertex="1">
+          <mxGeometry height="24" width="270" y="28" as="geometry" />
+        </mxCell>
+        <mxCell id="ot_2" parent="t_orbit_types" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;" value="UQ, NN | orbit_code (VARCHAR2)" vertex="1">
+          <mxGeometry height="24" width="270" y="52" as="geometry" />
+        </mxCell>
+        <mxCell id="ot_3" parent="t_orbit_types" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;" value="NN | orbit_name (VARCHAR2)" vertex="1">
+          <mxGeometry height="24" width="270" y="76" as="geometry" />
+        </mxCell>
+        <mxCell id="ot_4" parent="t_orbit_types" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;" value="CK, NN | min_altitude_km (NUMBER)" vertex="1">
+          <mxGeometry height="24" width="270" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="ot_5" parent="t_orbit_types" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;" value="CK, NN | max_altitude_km (NUMBER)" vertex="1">
+          <mxGeometry height="24" width="270" y="124" as="geometry" />
+        </mxCell>
+        <mxCell id="t_satellites" parent="1" style="swimlane;fontStyle=1;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;fillColor=#d5e8d4;strokeColor=#82b366;" value="SATELLITES" vertex="1">
+          <mxGeometry height="268" width="310" x="560" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="s_1" parent="t_satellites" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;fontStyle=1;" value="PK | satellite_id (NUMBER)" vertex="1">
+          <mxGeometry height="24" width="310" y="28" as="geometry" />
+        </mxCell>
+        <mxCell id="s_2" parent="t_satellites" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;" value="UQ, NN | norad_cat_id (NUMBER)" vertex="1">
+          <mxGeometry height="24" width="310" y="52" as="geometry" />
+        </mxCell>
+        <mxCell id="s_3" parent="t_satellites" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;" value="NN | object_name (VARCHAR2)" vertex="1">
+          <mxGeometry height="24" width="310" y="76" as="geometry" />
+        </mxCell>
+        <mxCell id="s_4" parent="t_satellites" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;" value="CK, NN | object_type (VARCHAR2)" vertex="1">
+          <mxGeometry height="24" width="310" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="s_5" parent="t_satellites" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;" value="FK | operator_id (NUMBER, NULL)" vertex="1">
+          <mxGeometry height="24" width="310" y="124" as="geometry" />
+        </mxCell>
+        <mxCell id="s_6" parent="t_satellites" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;" value="FK, NN | orbit_type_id (NUMBER)" vertex="1">
+          <mxGeometry height="24" width="310" y="148" as="geometry" />
+        </mxCell>
+        <mxCell id="s_7" parent="t_satellites" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;" value="launch_date (DATE)" vertex="1">
+          <mxGeometry height="24" width="310" y="172" as="geometry" />
+        </mxCell>
+        <mxCell id="s_8" parent="t_satellites" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;" value="CK, NN | inclination_deg (NUMBER)" vertex="1">
+          <mxGeometry height="24" width="310" y="196" as="geometry" />
+        </mxCell>
+        <mxCell id="s_9" parent="t_satellites" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;" value="CK, NN | altitude_km (NUMBER)" vertex="1">
+          <mxGeometry height="24" width="310" y="220" as="geometry" />
+        </mxCell>
+        <mxCell id="s_10" parent="t_satellites" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;" value="CK, NN | operational_status (VARCHAR2)" vertex="1">
+          <mxGeometry height="24" width="310" y="244" as="geometry" />
+        </mxCell>
+        <mxCell id="t_stations" parent="1" style="swimlane;fontStyle=1;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="GROUND_STATIONS" vertex="1">
+          <mxGeometry height="196" width="290" x="1240" y="70" as="geometry" />
+        </mxCell>
+        <mxCell id="gs_1" parent="t_stations" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;fontStyle=1;" value="PK | station_id (NUMBER)" vertex="1">
+          <mxGeometry height="24" width="290" y="28" as="geometry" />
+        </mxCell>
+        <mxCell id="gs_2" parent="t_stations" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;" value="UQ, NN | station_code (VARCHAR2)" vertex="1">
+          <mxGeometry height="24" width="290" y="52" as="geometry" />
+        </mxCell>
+        <mxCell id="gs_3" parent="t_stations" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;" value="NN | station_name (VARCHAR2)" vertex="1">
+          <mxGeometry height="24" width="290" y="76" as="geometry" />
+        </mxCell>
+        <mxCell id="gs_4" parent="t_stations" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;" value="CK, NN | latitude_deg (NUMBER)" vertex="1">
+          <mxGeometry height="24" width="290" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="gs_5" parent="t_stations" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;" value="CK, NN | longitude_deg (NUMBER)" vertex="1">
+          <mxGeometry height="24" width="290" y="124" as="geometry" />
+        </mxCell>
+        <mxCell id="gs_6" parent="t_stations" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;" value="CK, NN | elevation_m (NUMBER)" vertex="1">
+          <mxGeometry height="24" width="290" y="148" as="geometry" />
+        </mxCell>
+        <mxCell id="gs_7" parent="t_stations" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;" value="CK, NN | station_status (VARCHAR2)" vertex="1">
+          <mxGeometry height="24" width="290" y="172" as="geometry" />
+        </mxCell>
+        <mxCell id="t_passes" parent="1" style="swimlane;fontStyle=1;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;fillColor=#fff2cc;strokeColor=#d6b656;" value="TRACKING_PASSES (Junction)" vertex="1">
+          <mxGeometry height="220" width="320" x="1070" y="400" as="geometry" />
+        </mxCell>
+        <mxCell id="tp_1" parent="t_passes" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;fontStyle=1;" value="PK | pass_id (NUMBER)" vertex="1">
+          <mxGeometry height="24" width="320" y="28" as="geometry" />
+        </mxCell>
+        <mxCell id="tp_2" parent="t_passes" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;" value="FK, UQ, NN | satellite_id (NUMBER)" vertex="1">
+          <mxGeometry height="24" width="320" y="52" as="geometry" />
+        </mxCell>
+        <mxCell id="tp_3" parent="t_passes" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;" value="FK, UQ, NN | station_id (NUMBER)" vertex="1">
+          <mxGeometry height="24" width="320" y="76" as="geometry" />
+        </mxCell>
+        <mxCell id="tp_4" parent="t_passes" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;" value="UQ, NN | pass_start_utc (TIMESTAMP)" vertex="1">
+          <mxGeometry height="24" width="320" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="tp_5" parent="t_passes" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;" value="CK, NN | pass_end_utc (TIMESTAMP)" vertex="1">
+          <mxGeometry height="24" width="320" y="124" as="geometry" />
+        </mxCell>
+        <mxCell id="tp_6" parent="t_passes" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;" value="CK, NN | max_elevation_deg (NUMBER)" vertex="1">
+          <mxGeometry height="24" width="320" y="148" as="geometry" />
+        </mxCell>
+        <mxCell id="tp_7" parent="t_passes" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;" value="signal_quality_db (NUMBER)" vertex="1">
+          <mxGeometry height="24" width="320" y="172" as="geometry" />
+        </mxCell>
+        <mxCell id="tp_8" parent="t_passes" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;" value="CK: pass_end_utc &gt; pass_start_utc" vertex="1">
+          <mxGeometry height="24" width="320" y="196" as="geometry" />
+        </mxCell>
+        <mxCell id="t_conj" parent="1" style="swimlane;fontStyle=1;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;fillColor=#f8cecc;strokeColor=#b85450;" value="CONJUNCTION_EVENTS" vertex="1">
+          <mxGeometry height="220" width="320" x="450" y="480" as="geometry" />
+        </mxCell>
+        <mxCell id="ce_1" parent="t_conj" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;fontStyle=1;" value="PK | conjunction_id (NUMBER)" vertex="1">
+          <mxGeometry height="24" width="320" y="28" as="geometry" />
+        </mxCell>
+        <mxCell id="ce_2" parent="t_conj" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;" value="FK, NN | primary_sat_id (NUMBER)" vertex="1">
+          <mxGeometry height="24" width="320" y="52" as="geometry" />
+        </mxCell>
+        <mxCell id="ce_3" parent="t_conj" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;" value="FK, NN | secondary_sat_id (NUMBER)" vertex="1">
+          <mxGeometry height="24" width="320" y="76" as="geometry" />
+        </mxCell>
+        <mxCell id="ce_4" parent="t_conj" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;" value="NN | closest_approach_utc (TIMESTAMP)" vertex="1">
+          <mxGeometry height="24" width="320" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="ce_5" parent="t_conj" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;" value="CK, NN | miss_distance_km (NUMBER)" vertex="1">
+          <mxGeometry height="24" width="320" y="124" as="geometry" />
+        </mxCell>
+        <mxCell id="ce_6" parent="t_conj" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;" value="CK, NN | collision_probability (NUMBER)" vertex="1">
+          <mxGeometry height="24" width="320" y="148" as="geometry" />
+        </mxCell>
+        <mxCell id="ce_7" parent="t_conj" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;" value="CK, NN | risk_level (VARCHAR2)" vertex="1">
+          <mxGeometry height="24" width="320" y="172" as="geometry" />
+        </mxCell>
+        <mxCell id="ce_8" parent="t_conj" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;" value="CK: primary_sat_id &lt;&gt; secondary_sat_id" vertex="1">
+          <mxGeometry height="24" width="320" y="196" as="geometry" />
+        </mxCell>
+        <mxCell id="t_alerts" parent="1" style="swimlane;fontStyle=1;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;fillColor=#f8cecc;strokeColor=#b85450;" value="CONJUNCTION_ALERTS" vertex="1">
+          <mxGeometry height="148" width="320" x="35" y="840" as="geometry" />
+        </mxCell>
+        <mxCell id="ca_1" parent="t_alerts" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;fontStyle=1;" value="PK | alert_id (NUMBER)" vertex="1">
+          <mxGeometry height="24" width="320" y="28" as="geometry" />
+        </mxCell>
+        <mxCell id="ca_2" parent="t_alerts" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;" value="FK, NN | conjunction_id (NUMBER)" vertex="1">
+          <mxGeometry height="24" width="320" y="52" as="geometry" />
+        </mxCell>
+        <mxCell id="ca_3" parent="t_alerts" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;" value="FK | operator_id (NUMBER, NULL)" vertex="1">
+          <mxGeometry height="24" width="320" y="76" as="geometry" />
+        </mxCell>
+        <mxCell id="ca_4" parent="t_alerts" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;" value="NN | alert_sent_utc (TIMESTAMP)" vertex="1">
+          <mxGeometry height="24" width="320" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="ca_5" parent="t_alerts" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;" value="CK, NN | ack_status (VARCHAR2)" vertex="1">
+          <mxGeometry height="24" width="320" y="124" as="geometry" />
+        </mxCell>
+        <mxCell id="r_op_sat" edge="1" parent="1" source="t_operators" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=ERone;endArrow=ERzeroToMany;strokeWidth=1.5;" target="t_satellites" value="1..1 -&gt; 0..N&#xa;ON DELETE SET NULL">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="445" y="154" />
+              <mxPoint x="445" y="170" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="r_ot_sat" edge="1" parent="1" source="t_orbit_types" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=ERone;endArrow=ERzeroToMany;strokeWidth=1.5;" target="t_satellites" value="1..1 -&gt; 0..N&#xa;NO ACTION">
+          <mxGeometry relative="1" x="0.1337" as="geometry">
+            <Array as="points">
+              <mxPoint x="520" y="374" />
+              <mxPoint x="520" y="260" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="r_sat_pass" edge="1" parent="1" source="t_satellites" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=ERone;endArrow=ERzeroToMany;strokeWidth=1.5;" target="t_passes" value="1..1 -&gt; 0..N&#xa;ON DELETE CASCADE">
+          <mxGeometry relative="1" x="0.3219" as="geometry">
+            <Array as="points">
+              <mxPoint x="910" y="250" />
+              <mxPoint x="910" y="510" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="r_gs_pass" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=ERone;endArrow=ERzeroToMany;strokeWidth=1.5;" target="t_passes" value="1..1 -&gt; 0..N&#xa;NO ACTION">
+          <mxGeometry relative="1" x="0.4572" as="geometry">
+            <Array as="points">
+              <mxPoint x="1540" y="170" />
+              <mxPoint x="1590" y="170" />
+              <mxPoint x="1590" y="510" />
+            </Array>
+            <mxPoint x="1540" y="160" as="sourcePoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="r_sat_conj_p" edge="1" parent="1" source="t_satellites" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=ERone;endArrow=ERzeroToMany;strokeWidth=1.5;" target="t_conj" value="1..1 -&gt; 0..N (Primary)&#xa;NO ACTION">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r_conj_alert" edge="1" parent="1" source="t_conj" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=ERone;endArrow=ERzeroToMany;strokeWidth=1.5;" target="t_alerts" value="1..1 -&gt; 0..N&#xa;ON DELETE CASCADE">
+          <mxGeometry relative="1" x="0.1933" as="geometry">
+            <Array as="points">
+              <mxPoint x="390" y="590" />
+              <mxPoint x="390" y="914" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="r_op_alert" edge="1" parent="1" source="t_operators" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=ERone;endArrow=ERzeroToMany;strokeWidth=1.5;" target="t_alerts" value="1..1 -&gt; 0..N&#xa;ON DELETE SET NULL">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="20" y="153.99999999999977" />
+              <mxPoint x="20" y="914" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
