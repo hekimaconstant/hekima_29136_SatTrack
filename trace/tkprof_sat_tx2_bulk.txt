@@ -1,0 +1,145 @@
+
+TKPROF: Release 21.0.0.0.0 - Development on Tue Dec 1 21:51:47 2026
+
+Copyright (c) 1982, 2021, Oracle and/or its affiliates.  All rights reserved.
+
+Trace file: C:\APP\HTC_PC\PRODUCT\21C\diag\rdbms\xe\xe\trace\xe_ora_27660_sat_tx2_bulk.trc
+Sort options: default
+
+********************************************************************************
+count    = number of times OCI procedure was executed
+cpu      = cpu time in seconds executing 
+elapsed  = elapsed time in seconds executing
+disk     = number of physical reads of buffers from disk
+query    = number of buffers gotten for consistent read
+current  = number of buffers gotten in current mode (usually for update)
+rows     = number of rows processed by the fetch or execute call
+********************************************************************************
+
+DECLARE
+    v_processed PLS_INTEGER;
+BEGIN
+    pkg_audit_context.prc_set_simulated_date(DATE '2026-12-05');
+    pkg_conjunction_ops.prc_bulk_reclassify_events(
+        p_min_miss_km      => 0,
+        po_processed_count => v_processed
+    );
+    DBMS_OUTPUT.PUT_LINE('Bulk reclassified rows: ' || v_processed);
+    ROLLBACK;
+    pkg_audit_context.prc_set_simulated_date(NULL);
+END;
+
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        2      0.00       0.02          0          0          0           0
+Execute      1      0.00       0.00          0          0          0           1
+Fetch        0      0.00       0.00          0          0          0           0
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total        3      0.00       0.02          0          0          0           1
+
+Misses in library cache during parse: 1
+Optimizer mode: ALL_ROWS
+Parsing user id: 109  
+********************************************************************************
+
+SQL ID: dus3zhvf02dy4 Plan Hash: 1078407585
+
+SELECT * 
+FROM
+ CONJUNCTION_EVENTS WHERE MISS_DISTANCE_KM >= :B1 
+
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        1      0.00       0.00          0          0          0           0
+Execute      1      0.00       0.00          0          0          0           0
+Fetch        1      0.00       0.00          0          6          0         250
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total        3      0.00       0.00          0          6          0         250
+
+Misses in library cache during parse: 1
+Optimizer mode: ALL_ROWS
+Parsing user id: 109     (recursive depth: 1)
+Number of plan statistics captured: 1
+
+Rows (1st) Rows (avg) Rows (max)  Row Source Operation
+---------- ---------- ----------  ---------------------------------------------------
+       250        250        250  TABLE ACCESS FULL CONJUNCTION_EVENTS (cr=6 pr=0 pw=0 time=183 us starts=1 cost=3 size=9000 card=250)
+
+********************************************************************************
+
+SQL ID: 7snm380my8xrt Plan Hash: 1963053124
+
+UPDATE CONJUNCTION_EVENTS SET COLLISION_PROBABILITY = :B2 , RISK_LEVEL = :B1 
+WHERE
+ CONJUNCTION_ID = :B3 
+
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        1      0.00       0.00          0          0          0           0
+Execute      1      0.20       0.18          0        250       1764         250
+Fetch        0      0.00       0.00          0          0          0           0
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total        2      0.20       0.18          0        250       1764         250
+
+Misses in library cache during parse: 1
+Misses in library cache during execute: 1
+Optimizer mode: ALL_ROWS
+Parsing user id: 109     (recursive depth: 1)
+Number of plan statistics captured: 1
+
+Rows (1st) Rows (avg) Rows (max)  Row Source Operation
+---------- ---------- ----------  ---------------------------------------------------
+         0          0          0  UPDATE  CONJUNCTION_EVENTS (cr=250 pr=0 pw=0 time=35621 us starts=250)
+       250        250        250   INDEX UNIQUE SCAN PK_CONJUNCTION_EVENTS (cr=250 pr=0 pw=0 time=3942 us starts=250 cost=0 size=25 card=1)(object id 75811)
+
+
+
+
+********************************************************************************
+
+OVERALL TOTALS FOR ALL NON-RECURSIVE STATEMENTS
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        2      0.00       0.02          0          0          0           0
+Execute      1      0.00       0.00          0          0          0           1
+Fetch        0      0.00       0.00          0          0          0           0
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total        3      0.00       0.02          0          0          0           1
+
+Misses in library cache during parse: 1
+
+
+OVERALL TOTALS FOR ALL RECURSIVE STATEMENTS
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        7      0.01       0.01          0          0          0           0
+Execute      7      0.21       0.21          0        253       1765         251
+Fetch        5      0.00       0.00          0         14          0         250
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total       19      0.22       0.23          0        267       1765         501
+
+Misses in library cache during parse: 7
+Misses in library cache during execute: 6
+
+    4  user  SQL statements in session.
+    5  internal SQL statements in session.
+    9  SQL statements in session.
+********************************************************************************
+Trace file: C:\APP\HTC_PC\PRODUCT\21C\diag\rdbms\xe\xe\trace\xe_ora_27660_sat_tx2_bulk.trc
+Trace file compatibility: 12.2.0.0
+Sort options: default
+
+       2  sessions in tracefile.
+       5  user  SQL statements in trace file.
+       5  internal SQL statements in trace file.
+       9  SQL statements in trace file.
+       8  unique SQL statements in trace file.
+    2325  lines in trace file.
+    1110  elapsed seconds in trace file.
+
+
