@@ -6,8 +6,8 @@
 -- Script: 03_dml_restriction_triggers.sql
 
 -- Purpose: Implements:
---          1) Simple BEFORE STATEMENT triggers on SATELLITES and
---             CONJUNCTION_EVENTS enforcing weekday/holiday rules and logging
+--          1) Simple BEFORE STATEMENT triggers on every operational table,
+--             enforcing weekday/holiday rules and logging
 --             every ALLOWED/DENIED attempt via prc_log_dml_audit.
 --          2) One COMPOUND TRIGGER on TRACKING_PASSES coordinating statement-
 --             level date validation, row-level batch tracking, and post-
@@ -154,3 +154,87 @@ END trg_tracking_passes_compound;
 /
 
 SHOW ERRORS TRIGGER trg_tracking_passes_compound;
+
+
+-- SIMPLE TRIGGER C: OPERATORS
+CREATE OR REPLACE TRIGGER trg_operators_dml_guard
+BEFORE INSERT OR UPDATE OR DELETE ON operators
+DECLARE
+    v_op      VARCHAR2(10);
+    v_verdict VARCHAR2(400);
+BEGIN
+    v_op := CASE WHEN INSERTING THEN 'INSERT' WHEN UPDATING THEN 'UPDATE' ELSE 'DELETE' END;
+    v_verdict := fn_check_dml_restriction(pkg_audit_context.fn_effective_date);
+    IF v_verdict LIKE 'DENIED%' THEN
+        prc_log_dml_audit('OPERATORS', v_op, 'DENIED', v_verdict);
+        RAISE_APPLICATION_ERROR(-20105, v_verdict);
+    ELSE
+        prc_log_dml_audit('OPERATORS', v_op, 'ALLOWED', v_verdict);
+    END IF;
+END trg_operators_dml_guard;
+/
+
+SHOW ERRORS TRIGGER trg_operators_dml_guard;
+
+
+-- SIMPLE TRIGGER D: ORBIT_TYPES
+CREATE OR REPLACE TRIGGER trg_orbit_types_dml_guard
+BEFORE INSERT OR UPDATE OR DELETE ON orbit_types
+DECLARE
+    v_op      VARCHAR2(10);
+    v_verdict VARCHAR2(400);
+BEGIN
+    v_op := CASE WHEN INSERTING THEN 'INSERT' WHEN UPDATING THEN 'UPDATE' ELSE 'DELETE' END;
+    v_verdict := fn_check_dml_restriction(pkg_audit_context.fn_effective_date);
+    IF v_verdict LIKE 'DENIED%' THEN
+        prc_log_dml_audit('ORBIT_TYPES', v_op, 'DENIED', v_verdict);
+        RAISE_APPLICATION_ERROR(-20106, v_verdict);
+    ELSE
+        prc_log_dml_audit('ORBIT_TYPES', v_op, 'ALLOWED', v_verdict);
+    END IF;
+END trg_orbit_types_dml_guard;
+/
+
+SHOW ERRORS TRIGGER trg_orbit_types_dml_guard;
+
+
+-- SIMPLE TRIGGER E: GROUND_STATIONS
+CREATE OR REPLACE TRIGGER trg_ground_stations_dml_guard
+BEFORE INSERT OR UPDATE OR DELETE ON ground_stations
+DECLARE
+    v_op      VARCHAR2(10);
+    v_verdict VARCHAR2(400);
+BEGIN
+    v_op := CASE WHEN INSERTING THEN 'INSERT' WHEN UPDATING THEN 'UPDATE' ELSE 'DELETE' END;
+    v_verdict := fn_check_dml_restriction(pkg_audit_context.fn_effective_date);
+    IF v_verdict LIKE 'DENIED%' THEN
+        prc_log_dml_audit('GROUND_STATIONS', v_op, 'DENIED', v_verdict);
+        RAISE_APPLICATION_ERROR(-20107, v_verdict);
+    ELSE
+        prc_log_dml_audit('GROUND_STATIONS', v_op, 'ALLOWED', v_verdict);
+    END IF;
+END trg_ground_stations_dml_guard;
+/
+
+SHOW ERRORS TRIGGER trg_ground_stations_dml_guard;
+
+
+-- SIMPLE TRIGGER F: CONJUNCTION_ALERTS
+CREATE OR REPLACE TRIGGER trg_conjunction_alerts_dml_guard
+BEFORE INSERT OR UPDATE OR DELETE ON conjunction_alerts
+DECLARE
+    v_op      VARCHAR2(10);
+    v_verdict VARCHAR2(400);
+BEGIN
+    v_op := CASE WHEN INSERTING THEN 'INSERT' WHEN UPDATING THEN 'UPDATE' ELSE 'DELETE' END;
+    v_verdict := fn_check_dml_restriction(pkg_audit_context.fn_effective_date);
+    IF v_verdict LIKE 'DENIED%' THEN
+        prc_log_dml_audit('CONJUNCTION_ALERTS', v_op, 'DENIED', v_verdict);
+        RAISE_APPLICATION_ERROR(-20108, v_verdict);
+    ELSE
+        prc_log_dml_audit('CONJUNCTION_ALERTS', v_op, 'ALLOWED', v_verdict);
+    END IF;
+END trg_conjunction_alerts_dml_guard;
+/
+
+SHOW ERRORS TRIGGER trg_conjunction_alerts_dml_guard;

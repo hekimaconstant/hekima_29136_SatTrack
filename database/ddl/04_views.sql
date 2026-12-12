@@ -89,7 +89,7 @@ SELECT view_name, read_only
  WHERE view_name IN (
        'VW_SATELLITE_PASS_REPORT',
        'VW_CONJUNCTION_RISK_SUMMARY',
-       'VW_PENDING_CRITICAL_ALERT_CHECK'
+       'VW_PENDING_CRITICAL_ALERTS'
      )
  ORDER BY view_name;
 

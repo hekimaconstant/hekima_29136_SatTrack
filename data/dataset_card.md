@@ -10,11 +10,17 @@
 ## 1. Primary Dataset Metadata
 
 * **Dataset Name:** Union of Concerned Scientists (UCS) Satellite Database
-* **Source URL:** [Kaggle - Active Satellites in Orbit Around Earth](https://www.kaggle.com/datasets/ucsusa/active-satellites) (Originally published by the Union of Concerned Scientists)
-* **License:** Creative Commons Attribution 4.0 International (CC BY 4.0) / Public Research Use
+* **Source URL:** Kaggle/Union of Concerned Scientists satellite data
+* **License:** Public research use; verify the source licence before external publication
 * **Format:** Comma-Separated Values (`.csv`)
-* **File Size:** ~2.1 MB (Stored untouched at `data/raw/ucs_satellite_database.csv`)
-* **Record Count:** 7,560+ active satellite records (exceeds the 500-record minimum requirement)
+* **Primary File:** `data/raw/database_satellites.csv`
+* **Primary File Size:** 344,472 bytes
+* **Primary Record Count:** 1,420 data records
+* **Supplementary File:** `data/raw/ground_station.csv`
+* **Supplementary File Size:** 83,746 bytes
+* **Supplementary Record Count:** 665 data records
+* **Combined Record Count:** 2,085 data records
+* **Demonstration Staging:** Phase IV does not import these files automatically. The staging script creates 260 demonstration satellite rows and 260 demonstration pass/conjunction rows for a controlled in-class presentation.
 * **Date Collected:** November 2026
 * **Unit of Analysis (What One Record Represents):** Each row represents one active artificial satellite orbiting Earth, detailing its catalog identification, operating organization, country of registry, orbital geometry (perigee, apogee, inclination), physical launch mass, and mission purpose.
 * **Privacy & Anonymization:** The dataset contains purely institutional, governmental, and aerospace technical telemetry. Zero personal identifiable information (PII) such as personal names, phone numbers, or national ID numbers exists in the raw file.
@@ -32,14 +38,13 @@ To support full end-to-end relational modeling for ground station scheduling and
 
 ## 3. Data Quality Audit Report (Raw File Assessment)
 
-*Note: Per Phase II guidelines, all quality anomalies below have been identified and counted directly from the raw CSV without modifying `data/raw/ucs_satellite_database.csv`. Cleaning and type casting will be executed during Phase IV ETL scripts.*
+*Note: These counts were calculated directly from the two raw CSV files without modifying them.*
 
 | Quality Dimension | Specific Issue Identified | Affected Record Count | Cleaning Action Scheduled for Phase IV |
 | :--- | :--- | :--- | :--- |
-| **Missing Values (Dates)** | `Date of Launch` field is blank or marked as `Unknown` | 42 records | Allow `NULL` or assign verified launch dates during staging load. |
-| **Missing Values (Mass)** | `Launch Mass (kg.)` is empty or null for classified payloads | 318 records | Store as `NULL` in `launch_mass_kg` numeric column. |
-| **Duplicate / Overlapping IDs** | Duplicate `NORAD Number` entries caused by multi-payload deployments sharing a bus ID | 19 records | Deduplicate by keeping primary payload record and assigning unique `satellite_id` surrogate keys. |
-| **Inconsistent Naming (Operators)** | Multiple spelling variations for the same organization (e.g., `"SpaceX"`, `"Space Exploration Technologies Corp."`, `"SPACE-X"`) | 24 distinct operator variations across 4,100+ rows | Standardize strings via `TRIM()`/`UPPER()` mapping before inserting into the `OPERATORS` lookup table. |
-| **Inconsistent Naming (Orbits)** | Whitespace and casing discrepancies in `Class of Orbit` (e.g., `"LEO"`, `"LEO "`, `"Elliptical"`) | 85 records | Clean whitespace and map strictly to standardized codes (`LEO`, `MEO`, `GEO`, `HEO`) in `ORBIT_TYPES`. |
-| **Data Type Mismatches (Numbers as Text)** | Numeric metrics (`Perigee (km)`, `Apogee (km)`, `Launch Mass (kg.)`) contain commas or text annotations (e.g., `"1,200"`, `"500 kg"`) | 612 records | Strip commas/units using `REGEXP_REPLACE` and cast to `NUMBER` during Phase IV ingestion. |
-| **Data Type Mismatches (Dates as Text)** | `Date of Launch` stored in mixed string formats (`MM/DD/YYYY` vs `DD-Mon-YY`) | All 7,560 records | Parse uniformly using Oracle `TO_DATE()` format masks. |
+| **Missing Values (Dates)** | `Date of Launch` is blank | 4 records | Parse valid values and allow `NULL` where launch date is unavailable. |
+| **Missing Values (Mass)** | `Launch Mass (Kilograms)` is blank | 103 records | A real ETL load should store these values as `NULL`. |
+| **Duplicate NORAD IDs** | One NORAD number is repeated | 1 duplicate value; 1,419 unique populated NORAD values | Deduplicate with `ROWID` or a uniqueness rule while retaining the lowest staging row. |
+| **Orbit Classification** | Orbit values include `LEO`, `GEO`, `MEO`, `Elliptical`, and one blank | 780 LEO, 506 GEO, 96 MEO, 37 Elliptical, 1 blank | Map recognized orbit codes to `ORBIT_TYPES`; review the Elliptical/blank values during ingestion. |
+| **Ground Station Coordinates** | Latitude or longitude is blank | 6 records for each coordinate | Preserve as `NULL` or reject invalid coordinates according to a documented real-data rule. |
+| **Ground Station Names** | Each populated station name is unique | 665 unique names | Use a unique station-code rule or a different natural key for the real CSV. |

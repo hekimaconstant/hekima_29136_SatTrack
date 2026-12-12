@@ -8,6 +8,15 @@
 ALTER SESSION SET CONTAINER = tue_29136_hekima_SatelliteTracking_db;
 SHOW CON_NAME;
 
+-- Reload safely in parent/child reverse order.
+-- TRUNCATE resets identity columns and removes the previous demonstration data.
+TRUNCATE TABLE conjunction_alerts;
+TRUNCATE TABLE tracking_passes;
+TRUNCATE TABLE conjunction_events;
+TRUNCATE TABLE satellites;
+TRUNCATE TABLE ground_stations;
+TRUNCATE TABLE operators;
+TRUNCATE TABLE orbit_types;
 
 INSERT INTO operators (operator_name, country_code, contact_email, status)
 SELECT DISTINCT
