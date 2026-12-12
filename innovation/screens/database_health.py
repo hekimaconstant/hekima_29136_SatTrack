@@ -42,10 +42,11 @@ def page_database_health(store: OracleStore, sql: dict[str, Any]) -> None:
     show_table(errors, height=250)
 
     st.markdown('<div class="section-rule"></div>', unsafe_allow_html=True)
-    st.markdown("**Project review note**")
+    st.markdown("**Package and compilation status**")
+    
     st.write(
-        "The submitted source archive contains only one package SQL file, and that file creates a PACKAGE BODY despite being named as the specification. "
-        "The included compilation screenshot shows PKG_CONJUNCTION_OPS as VALID and PKG_CONJUNCTION_OPS body as INVALID. "
-        "Reconcile the source files and recompile the body before relying on that package in a live demo."
+        "The package specification and package body are installed separately. "
+        "The live database health check should show both PKG_CONJUNCTION_OPS and PKG_CONJUNCTION_OPS BODY as valid "
+        "when the package SQL files compile successfully."
     )
 
