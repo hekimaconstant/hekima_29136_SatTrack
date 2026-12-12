@@ -1,6 +1,6 @@
 # SatTrack — Streamlit interface
 
-A local Streamlit interface for the **Satellite Observation & Orbital Debris Tracking System**. It connects to the Oracle PDB and uses the submitted PL/SQL procedures and functions for operational actions. It does not use a mock database.
+A local Streamlit interface for the **Satellite Observation & Orbital Debris Tracking System**. It connects to the Oracle PDB and uses the submitted PL/SQL procedures and functions for operational actions. It does not use a mock database. Each application screen is stored in its own module under `screens/`; the existing interface design and page behaviour are retained.
 
 ## Included screens
 
@@ -28,12 +28,10 @@ All user-entered values are bound as SQL parameters. The only database writes ex
 
 ## Install on Windows
 
-Open PowerShell in this folder:
+Open PowerShell in this folder. Since Python is already installed on your PC, you do **not** need to create a `.venv` to run this application. Install the required packages into the Python installation you normally use:
 
 ```powershell
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-pip install -r requirements.txt
+python -m pip install -r requirements.txt
 Copy-Item .streamlit\secrets.toml.example .streamlit\secrets.toml
 notepad .streamlit\secrets.toml
 ```
@@ -44,11 +42,20 @@ Set the actual Oracle username and password in `.streamlit/secrets.toml`. The DS
 dsn = "localhost:1521/tue_29136_hekima_SatelliteTracking_db"
 ```
 
-Start the application:
+Start the application with the same Python interpreter:
 
 ```powershell
-streamlit run app.py
+python -m streamlit run app.py
 ```
+
+A `.venv` is optional. It creates an isolated Python environment so this project's package versions do not affect other Python projects. Use one only when you need that separation:
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+```
+
 
 Optional source checks (install `pytest` first):
 
@@ -68,7 +75,7 @@ $env:ORACLE_USER = "HEKIMA_ADMIN"
 $env:ORACLE_PASSWORD = "YOUR_ORACLE_PASSWORD"
 $env:ORACLE_DSN = "localhost:1521/tue_29136_hekima_SatelliteTracking_db"
 $env:ORACLE_SCHEMA = "HEKIMA_ADMIN"
-streamlit run app.py
+python -m streamlit run app.py
 ```
 
 ## Database privileges
@@ -100,15 +107,37 @@ The optional `sql/streamlit_app_grants.sql` file shows the grants to apply to th
 
 ```text
 SatTrack_Streamlit_App/
-├── app.py
-├── database.py
-├── repository.py
+├── app.py                    # App startup and page routing
+├── screens/                  # One file for each screen
+│   ├── overview.py
+│   ├── etl.py
+│   ├── satellites.py
+│   ├── conjunctions.py
+│   ├── passes.py
+│   ├── stations.py
+│   ├── alerts.py
+│   ├── analytics.py
+│   ├── audit.py
+│   └── database_health.py
+├── styles.py                 # Existing interface styling
+├── ui_helpers.py             # Shared widgets and helper functions
+├── database.py               # Stable imports for database functions
+├── database_config.py        # Oracle connection configuration
+├── oracle_store.py           # Oracle queries and PL/SQL calls
+├── repository.py             # Builds the SQL mapping
+├── queries/                  # SQL templates grouped by purpose
+│   ├── operational.py
+│   └── analytics.py
 ├── requirements.txt
 ├── README.md
 ├── .gitignore
 ├── .streamlit/
 │   ├── config.toml
 │   └── secrets.toml.example
-└── sql/
-    └── streamlit_app_grants.sql
+├── sql/
+│   └── streamlit_app_grants.sql
+└── tests/
+    └── test_configuration.py
 ```
+
+Each screen receives the SQL mapping from `app.py`. Shared interface helpers live in `ui_helpers.py`, and the screen files do not depend on one another. The folder is named `screens/` so Streamlit does not treat these modules as its automatic multipage navigation. This keeps the existing custom sidebar unchanged.

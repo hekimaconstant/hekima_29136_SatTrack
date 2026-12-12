@@ -1,39 +1,18 @@
 from __future__ import annotations
 
 import html
-from datetime import date, datetime, time, timedelta
+from datetime import date, datetime, time
 from typing import Any
 
 import pandas as pd
 import streamlit as st
 
-from database import (
-    DatabaseConfigError,
-    OracleStore,
-    build_pool,
-    read_oracle_config,
-)
-from repository import build_queries
-
-
-SQL: dict[str, Any] = {}
-
-
-st.set_page_config(
-    page_title="SatTrack | Orbital Operations",
-    page_icon=None,
-    layout="wide",
-    initial_sidebar_state="expanded",
-    
-)
-
-
+from database import OracleStore, build_pool
 
 
 @st.cache_resource(show_spinner=False)
 def cached_pool(user: str, password: str, dsn: str):
     return build_pool(user=user, password=password, dsn=dsn)
-
 
 def show_database_error(exc: Exception, title: str = "Oracle operation failed") -> None:
     message = str(exc)
@@ -43,14 +22,12 @@ def show_database_error(exc: Exception, title: str = "Oracle operation failed") 
     st.error(title)
     st.code(message, language="text")
 
-
 def frame_or_empty(store: OracleStore, sql: str, binds: dict[str, Any] | None = None) -> pd.DataFrame:
     try:
         return store.query(sql, binds or {})
     except Exception as exc:
         show_database_error(exc, "The requested data could not be read")
         return pd.DataFrame()
-
 
 def kpi(label: str, value: Any, note: str = "") -> None:
     st.markdown(
@@ -60,16 +37,13 @@ def kpi(label: str, value: Any, note: str = "") -> None:
         unsafe_allow_html=True,
     )
 
-
 def section_heading(title: str, detail: str | None = None) -> None:
     st.subheader(title)
     if detail:
         st.caption(detail)
 
-
 def combine_utc(day: date, clock: time) -> datetime:
     return datetime.combine(day, clock)
-
 
 def show_table(df: pd.DataFrame, height: int = 440) -> None:
     if df.empty:
@@ -77,10 +51,8 @@ def show_table(df: pd.DataFrame, height: int = 440) -> None:
         return
     st.dataframe(df, use_container_width=True, hide_index=True, height=height)
 
-
 def format_object(option: tuple[Any, str]) -> str:
     return option[1]
-
 
 def read_options(store: OracleStore, sql: str, value_col: str, label_col: str, allow_none: bool = False):
     df = store.query(sql)
@@ -97,7 +69,6 @@ def sidebar_navigation(store: OracleStore | None, connected: bool) -> str:
             '<div style="font:1.55rem Georgia,serif;color:#f0eee6;margin:.3rem 0 1rem 0;">Orbital operations</div>',
             unsafe_allow_html=True,
         )
-        
         st.markdown('<div class="small-meta">WORKSPACE</div>', unsafe_allow_html=True)
         pages = [
             "Operations overview",
@@ -113,7 +84,6 @@ def sidebar_navigation(store: OracleStore | None, connected: bool) -> str:
         ]
         selected = st.radio("Navigation", pages, label_visibility="collapsed")
         st.markdown("---")
-        
         if connected and store is not None:
             try:
                 st.markdown('<div class="small-meta">DATABASE SESSION</div>', unsafe_allow_html=True)
@@ -131,7 +101,6 @@ def sidebar_navigation(store: OracleStore | None, connected: bool) -> str:
             unsafe_allow_html=True,
         )
     return selected
-
 
 def render_connection_instructions() -> None:
     st.markdown('<div class="eyebrow">CONNECTION REQUIRED</div>', unsafe_allow_html=True)
@@ -152,7 +121,7 @@ def render_connection_instructions() -> None:
     )
     st.write("Save it as `.streamlit/secrets.toml` in the application folder. The supplied example file is named `secrets.toml.example`.")
     st.markdown("**2. Install and start**")
-    st.code("python -m venv .venv\n.venv\\Scripts\\activate\npip install -r requirements.txt\nstreamlit run app.py", language="powershell")
+    st.code("python -m pip install -r requirements.txt\npython -m streamlit run app.py", language="powershell")
     st.markdown("**3. Database permissions**")
     st.write(
         "The connecting account needs SELECT on the project tables and views, plus EXECUTE on the "

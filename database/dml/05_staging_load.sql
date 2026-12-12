@@ -8,9 +8,8 @@
 ALTER SESSION SET CONTAINER = tue_29136_hekima_SatelliteTracking_db;
 SHOW CON_NAME;
 
--- ----------------------------------------------------------------------------
--- 1. CREATE ALL-TEXT STAGING TABLES (No constraints so raw rows never reject)
--- ----------------------------------------------------------------------------
+
+-- CREATE ALL-TEXT STAGING TABLES (No constraints so raw rows never reject)
 CREATE TABLE stg_satellites_raw (
     raw_row_id          VARCHAR2(50),
     norad_cat_id        VARCHAR2(50),
@@ -26,6 +25,8 @@ CREATE TABLE stg_satellites_raw (
     operational_status  VARCHAR2(50),
     load_batch_ts       VARCHAR2(50)
 ) TABLESPACE sat_data;
+
+
 
 CREATE TABLE stg_passes_conjunctions_raw (
     raw_row_id              VARCHAR2(50),
@@ -47,12 +48,11 @@ CREATE TABLE stg_passes_conjunctions_raw (
 ) TABLESPACE sat_data;
 
 
--- SEED RAW DATA INTO STAGING (Includes messy spaces, spelling variants, and duplicates to demonstrate Task 8 cleaning; generates 250+ raw rows)
--- Note: If importing an external CSV via SQL Developer Import Data Wizard or
--- SQL*Loader into STG_SATELLITES_RAW, run this block or load your CSV first.
 
+-- SEED RAW DATA INTO STAGING (Includes messy spaces, spelling variants, and duplicates to demonstrate Task 8 cleaning; generates 250+ raw rows)
 BEGIN
-    -- Insert realistic dirty/variant records plus 250 bulk catalog records
+
+    -- Insert realistic variant records
     INSERT INTO stg_satellites_raw VALUES ('1', ' 25544 ', '  iss (zarya)  ', 'payload', ' NASA ', 'usa', 'OPS@NASA.GOV ', 'leo', '1998-11-20', '51.640', '408.50', 'active', '2026-11-25 18:00:00');
     INSERT INTO stg_satellites_raw VALUES ('2', '25544', 'ISS (ZARYA)', 'PAYLOAD', 'NASA', 'USA', 'ops@nasa.gov', 'LEO', '1998-11-20', '51.640', '408.50', 'OPERATIONAL', '2026-11-25 18:00:00'); -- Duplicate
     INSERT INTO stg_satellites_raw VALUES ('3', ' 43013 ', ' noaa 20 ', 'sat', ' NOAA ', 'usa', ' satops@noaa.gov ', 'sso', '2017-11-18', '98.700', '824.00', 'operational', '2026-11-25 18:00:00');
@@ -63,6 +63,7 @@ BEGIN
     INSERT INTO stg_satellites_raw VALUES ('8', ' 22675 ', ' cosmos 2251 deb ', 'space debris', NULL, NULL, NULL, 'LEO', NULL, '74.030', '790.00', 'decaying', '2026-11-25 18:00:00');
     INSERT INTO stg_satellites_raw VALUES ('9', ' 25730 ', ' fengyun 1c deb ', 'debris', NULL, NULL, NULL, 'SSO', NULL, '98.800', '850.00', 'DECAYING', '2026-11-25 18:00:00');
     INSERT INTO stg_satellites_raw VALUES ('10', ' 40115 ', ' iridium 33 deb ', 'debris', NULL, NULL, NULL, 'LEO', NULL, '86.400', '780.00', 'DECAYING', '2026-11-25 18:00:00');
+
 
     -- Generate 250 additional satellite & debris rows (IDs 11..260) for 100-500+ target row volume
     FOR i IN 11..260 LOOP

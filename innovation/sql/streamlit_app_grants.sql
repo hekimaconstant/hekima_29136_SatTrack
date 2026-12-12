@@ -1,4 +1,7 @@
 -- SatTrack Streamlit application grants
+-- Run as the schema owner (HEKIMA_ADMIN in the submitted project) or DBA.
+-- Review the role name before execution. No passwords are stored here.
+
 GRANT SELECT ON operators TO role_soc_analyst;
 GRANT SELECT ON orbit_types TO role_soc_analyst;
 GRANT SELECT ON ground_stations TO role_soc_analyst;
