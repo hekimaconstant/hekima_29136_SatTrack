@@ -40,13 +40,3 @@ def page_database_health(store: OracleStore, sql: dict[str, Any]) -> None:
     errors = frame_or_empty(store, sql["OBJECT_ERRORS"], {"schema_owner": store.schema})
     section_heading("Compilation errors", "ALL_ERRORS for this schema. A valid package specification does not imply that its package body is valid.")
     show_table(errors, height=250)
-
-    st.markdown('<div class="section-rule"></div>', unsafe_allow_html=True)
-    st.markdown("**Package and compilation status**")
-    
-    st.write(
-        "The package specification and package body are installed separately. "
-        "The live database health check should show both PKG_CONJUNCTION_OPS and PKG_CONJUNCTION_OPS BODY as valid "
-        "when the package SQL files compile successfully."
-    )
-
