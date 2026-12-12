@@ -7,8 +7,8 @@ from typing import Any
 
 try:
     import oracledb
-except ImportError as exc:  # pragma: no cover - reported at runtime
-    oracledb = None  # type: ignore[assignment]
+except ImportError as exc:
+    oracledb = None
 
 
 class DatabaseConfigError(RuntimeError):
