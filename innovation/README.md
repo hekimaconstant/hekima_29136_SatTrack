@@ -2,6 +2,10 @@
 
 A local Streamlit interface for the **Satellite Observation & Orbital Debris Tracking System**. It connects to the Oracle PDB and uses the submitted PL/SQL procedures and functions for operational actions. It does not use a mock database. Each application screen is stored in its own module under `screens/`; the existing interface design and page behaviour are retained.
 
+## Public problem statement
+
+Citizens should have access to understandable information about what surrounds Earth. Satellites and debris share orbital space, and a collision can create additional debris that threatens satellites, communications, navigation and eventually people and infrastructure on the ground. SatTrack provides a live view of tracked objects, ground stations, passes and close approaches so risk information can be monitored and explained.
+
 ## Included screens
 
 - Operations overview: catalogue totals, conjunction counts, high/critical events, pending alerts, online stations and pass counts.
@@ -141,3 +145,7 @@ SatTrack_Streamlit_App/
 ```
 
 Each screen receives the SQL mapping from `app.py`. Shared interface helpers live in `ui_helpers.py`, and the screen files do not depend on one another. The folder is named `screens/` so Streamlit does not treat these modules as its automatic multipage navigation. This keeps the existing custom sidebar unchanged.
+
+## Future improvements
+
+The next version will add real-time video feeds from space, exact live distances and real-time orbital data for every tracked object on a realistic 3D Earth representation. It will also support public map views, automated conjunction forecasts, richer collision-risk alerts and direct streaming ingestion rather than only demonstration staging data.

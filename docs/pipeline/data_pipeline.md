@@ -8,3 +8,5 @@
 6. **Rules and auditing:** Weekday/holiday triggers, least-privilege roles, autonomous audit log and SQL-injection protection.
 7. **Innovation:** Streamlit reads Oracle views/tables and calls PL/SQL procedures for operational writes.
 8. **Final results:** KPIs, reports, charts, pass scheduling, conjunction alerts, audit history and database health.
+
+Future expansion: real-time video feeds from space, exact live object distances and real-time telemetry, shown on a realistic 3D Earth representation with public map views and automated collision forecasts.

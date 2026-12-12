@@ -7,13 +7,20 @@
 
 ## Problem and objectives
 
-SatTrack is an Oracle-based system for monitoring satellites, ground stations, tracking passes and conjunction events. It demonstrates normalized data design, PL/SQL business logic, auditing, access control and a live interactive dashboard.
+Citizens do not need to remain unaware of the objects and activities surrounding Earth. Orbital congestion and close approaches can affect satellites, infrastructure and, when collision debris is created, people on Earth. SatTrack is an Oracle-based public-awareness and monitoring system for satellites, ground stations, tracking passes and conjunction events. It makes orbital activity understandable through a live interactive dashboard.
+
+Main objective:
+
+- Monitor tracked space objects and conjunction events so that citizens and operators can understand how close-orbit collisions may create risks for people and infrastructure.
+
+Specific objectives:
 
 - Store satellite and ground-network data in a normalized Oracle database.
 - Clean, validate and load operational and staging data.
+- Detect and classify close-approach events and generate risk alerts.
 - Enforce orbital, scheduling and DML business rules with PL/SQL.
 - Audit allowed and denied employee actions.
-- Provide a live Streamlit interface for operational use and presentation.
+- Provide a live Streamlit interface for operational use and public understanding.
 
 ## Repository layout
 
@@ -89,4 +96,6 @@ The pipeline diagram is stored in [docs/pipeline](./docs/pipeline).
 
 ## Challenges and future work
 
-Main challenges included Oracle object reruns, SQL substitution characters, PDB/schema qualification and keeping the interface aligned with constraints. Future work should import the real CSV files directly through an external table or SQL*Loader, replace synthetic staging data, add a complete package specification and automate end-to-end tests.
+Main challenges included Oracle object reruns, SQL substitution characters, PDB/schema qualification and keeping the interface aligned with constraints.
+
+Future improvements will add real-time video feeds from space, exact live distances and real-time orbital data for every tracked object on a realistic 3D Earth representation. The system will also expand real CSV and external-data ingestion, replace synthetic demonstration staging data, add public map and alert views, improve collision forecasts and automate end-to-end tests.

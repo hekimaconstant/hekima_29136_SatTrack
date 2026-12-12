@@ -108,7 +108,7 @@ Because database triggers depend on the evaluation date, we built a lightweight 
 
 * **What worked well:** Combining `PRAGMA AUTONOMOUS_TRANSACTION` with statement-level simple and compound triggers produced clean, tamper-resistant audit logs without losing `DENIED` attempts when exceptions were raised.
 * **What was difficult:** Handling month-end and year-end edge cases for the "upcoming month" holiday rule and locating the server-side `Diag Trace` `.trc` files inside the Oracle container environment for `TKPROF` formatting.
-* **What to improve with more time:** Add an automated monthly scheduler job (`DBMS_SCHEDULER`) to archive older `DML_AUDIT_LOG` partitions and build a Streamlit audit-dashboard view for real-time compliance monitoring.
+* **What to improve with more time:** Add an automated monthly scheduler job (`DBMS_SCHEDULER`) to archive older `DML_AUDIT_LOG` partitions and build a Streamlit audit-dashboard view for real-time compliance monitoring. Future work will also add real-time video feeds from space, exact live distances and real-time orbital data on a realistic 3D Earth representation, with public map views, collision forecasts and automated alerts.
 
 ---
 
