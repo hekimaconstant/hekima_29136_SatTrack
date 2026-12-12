@@ -44,6 +44,7 @@ def read_oracle_config(secrets: Any = None) -> OracleConfig:
             "Missing Oracle details. Set [oracle].user, [oracle].password and [oracle].dsn in .streamlit/secrets.toml, "
             "or set ORACLE_USER, ORACLE_PASSWORD and ORACLE_DSN environment variables."
         )
+    
     if not re.fullmatch(r"[A-Z][A-Z0-9_$#]*", schema):
         raise DatabaseConfigError("ORACLE_SCHEMA must be a valid Oracle schema identifier.")
     return OracleConfig(user=user, password=password, dsn=dsn, schema=schema)

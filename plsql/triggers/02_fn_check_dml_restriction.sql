@@ -29,6 +29,13 @@ IS
     v_holiday_date      holidays.holiday_date%TYPE;
 BEGIN
 
+
+    -- Administrator exemption
+    IF UPPER(SYS_CONTEXT('USERENV', 'SESSION_USER')) = 'HEKIMA_ADMIN' THEN
+        RETURN 'ALLOWED: Administrator account.';
+    END IF;
+
+
     -- Check weekday rule
     v_day_name := TRIM(TO_CHAR(v_eval_date, 'DAY', 'NLS_DATE_LANGUAGE=ENGLISH'));
 
