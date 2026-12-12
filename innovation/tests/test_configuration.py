@@ -41,6 +41,8 @@ def test_queries_are_schema_qualified_and_templates_expanded():
     assert "HEKIMA_ADMIN.SATELLITES" in queries["SATELLITES"]
     assert "HEKIMA_ADMIN.CONJUNCTION_EVENTS" in queries["CONJUNCTIONS"]
     assert "{schema}" not in queries["DASHBOARD_COUNTS"]
+    assert "ORDER BY 1" in queries["ETL_COUNTS"]
+    assert "ORDER BY STAGE_NAME" not in queries["ETL_COUNTS"]
     assert set(queries["ANALYTICS"]) == {
         "risk_ranking", "miss_trend", "running_total", "turnaround"
     }

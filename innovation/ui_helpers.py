@@ -14,6 +14,7 @@ from database import OracleStore, build_pool
 def cached_pool(user: str, password: str, dsn: str):
     return build_pool(user=user, password=password, dsn=dsn)
 
+
 def show_database_error(exc: Exception, title: str = "Oracle operation failed") -> None:
     message = str(exc)
     if getattr(exc, "args", None):
@@ -28,6 +29,7 @@ def frame_or_empty(store: OracleStore, sql: str, binds: dict[str, Any] | None = 
     except Exception as exc:
         show_database_error(exc, "The requested data could not be read")
         return pd.DataFrame()
+
 
 def kpi(label: str, value: Any, note: str = "") -> None:
     st.markdown(

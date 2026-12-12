@@ -53,6 +53,7 @@ def main() -> None:
         except Exception:
             secrets = {}
         config = read_oracle_config(secrets)
+    
     except DatabaseConfigError as exc:
         sidebar_navigation(None, False)
         render_connection_instructions()
@@ -65,10 +66,12 @@ def main() -> None:
         sql = build_queries(store.schema)
         session = store.query(sql["SESSION_INFO"])
         connected = not session.empty
+    
     except Exception as exc:
         sidebar_navigation(None, False)
         st.markdown('<div class="eyebrow">ORACLE CONNECTION</div>', unsafe_allow_html=True)
         st.title("Database connection failed")
+        
         show_database_error(exc, "SatTrack could not connect to the configured Oracle service")
         st.write("Check that the Oracle listener and PDB service are running, the DSN is correct, and the account has the required grants.")
         st.code(f"Configured DSN: {config.dsn}\nConfigured schema: {config.schema}", language="text")

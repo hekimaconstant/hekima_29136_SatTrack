@@ -7,7 +7,7 @@ import pandas as pd
 import streamlit as st
 
 from database import OracleStore
-from ui_helpers import section_heading, show_table
+from ui_helpers import section_heading, show_table, frame_or_empty
 
 def page_etl(store: OracleStore, sql: dict[str, Any]) -> None:
     st.markdown('<div class="eyebrow">DATA PREPARATION / ETL MONITORING</div>', unsafe_allow_html=True)
@@ -31,8 +31,3 @@ def page_etl(store: OracleStore, sql: dict[str, Any]) -> None:
         "removes duplicate NORAD identifiers, validates numeric/date conversions, then loads parent "
         "tables before dependent tracking and conjunction records."
     )
-    st.info(
-        "CSV import itself remains a SQL Developer Import Wizard / SQL*Loader step in the submitted project. "
-        "This page monitors the Oracle staging and cleaning tables; it does not replace the SQL ETL scripts."
-    )
-
