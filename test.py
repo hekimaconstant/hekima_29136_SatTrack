@@ -1,6 +1,6 @@
 import pandas as pd
 
-url = "https://celestrak.org"
+url = "https://celestrak.org/NORAD/elements/gp.php?GROUP=active&FORMAT=csv"
 df = pd.read_csv(url)
 print(f"Loaded {len(df)} live active satellites")
-print(df[['OBJECT_NAME', 'NORAD_CAT_ID', 'INCLINATION', 'PERIOD']].head())
+print(df.head())

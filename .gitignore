@@ -1,7 +1,8 @@
 .dist/
 .vscode/
-innovation/.streamlit/secrets.toml
-.env
 .venv/
+innovation/.streamlit/secrets.toml
+innovation/.env
+.env
 __pycache__/
 *.py[cod]

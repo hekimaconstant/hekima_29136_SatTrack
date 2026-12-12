@@ -79,15 +79,14 @@ Copy-Item .streamlit\secrets.toml.example .streamlit\secrets.toml
 python -m streamlit run app.py
 ```
 
-The application does not need an additional `.env` file; Streamlit secrets are the recommended local configuration for this setup.
+The application does not need an additional `.env` file; Streamlit secrets are the recommended local configuration.
 
 ## Data pipeline
 
 Raw CSV/supplementary data -> normalization and ERD -> PDB and tablespaces -> staging tables -> cleaning and audit log -> parent-to-child loading -> constraints, procedures and triggers -> Streamlit results.
 
-The pipeline diagram is stored in [docs/pipeline/](./docs/pipeline).
+The pipeline diagram is stored in [docs/pipeline](./docs/pipeline).
 
 ## Challenges and future work
 
 Main challenges included Oracle object reruns, SQL substitution characters, PDB/schema qualification and keeping the interface aligned with constraints. Future work should import the real CSV files directly through an external table or SQL*Loader, replace synthetic staging data, add a complete package specification and automate end-to-end tests.
-

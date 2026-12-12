@@ -1,15 +1,10 @@
 # Phase VI: Advanced Programming and Auditing Report
 
-**Course:** INSY 8311 – Database Development with PL/SQL  
-**Academic Year:** 2026–2027 (Semester I)  
-**Instructor:** Eric Maniraguha  
 **Student Name:** HEKIMA TOGEZE Constant  
 **Student ID:** 29136  
 **Group:** Tuesday B  
 **Project Title:** Satellite Observation & Orbital Debris Tracking System  
 **Target PDB:** `tue_29136_hekima_SatelliteTracking_db`  
-
-> **Export Note:** Convert this Markdown file (`docs/phase6_report.md`) to PDF as **`docs/phase6_report.pdf`** after embedding your captured screenshots from `screenshots/`.
 
 ---
 

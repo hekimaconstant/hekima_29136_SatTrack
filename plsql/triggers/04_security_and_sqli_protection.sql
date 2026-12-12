@@ -41,7 +41,7 @@ GRANT SELECT ON holidays      TO role_db_auditor;
 
 
 -- Create a restricted test user with ONLY read access to test privilege denial
-CREATE USER sat_viewer_user IDENTIFIED BY "hekima"
+CREATE USER sat_viewer_user IDENTIFIED BY "<replace-with-local-password>"
     DEFAULT TABLESPACE sat_data
     TEMPORARY TABLESPACE sat_temp
     QUOTA 0M ON sat_data;
